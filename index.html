@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    
+<div class="burger" id="burger">
+  <div></div>
+  <div></div>
+  <div></div>
+</div>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Мой сайт</title>
+  <style>
+    /* Сброс */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0d1b2a 0%, #1b263b 100%);
+      color: #e0efff;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: rgba(27, 38, 59, 0.9);
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 12px #ff660030;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #ff6600;
+      text-shadow: 0 0 8px #ff660080;
+      cursor: default;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #e0efff;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: color 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: #fca311;
+    }
+
+    /* Главный экран */
+    .hero {
+      background:
+        linear-gradient(180deg, rgba(13, 27, 42, 0.85), rgba(27, 38, 59, 0.85)),
+        url('https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1350&q=80')
+        center/cover no-repeat;
+      height: 80vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 20px;
+    }
+    .hero h1 {
+      color: #ff6600;
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      text-shadow: 0 0 14px #ff660080;
+    }
+    .hero p {
+      color: #fca311;
+      font-size: 1.5rem;
+      max-width: 600px;
+      text-shadow: 0 0 15px #fca311aa;
+    }
+    .hero button {
+      margin-top: 30px;
+      padding: 14px 40px;
+      background: linear-gradient(90deg, #ff6600, #ffa500);
+      border: none;
+      border-radius: 30px;
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 5px 22px #ff660050;
+      transition: background 0.4s ease, box-shadow 0.4s ease;
+    }
+    .hero button:hover {
+      background: linear-gradient(90deg, #cc5200, #e07b00);
+      box-shadow: 0 8px 28px #ff660080;
+    }
+
+    /* Контент */
+    main {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+      flex-grow: 1;
+    }
+    
+    .cards {
+      display: flex;
+      gap: 30px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .card {
+      background: linear-gradient(145deg, #142850, #27496d);
+      border-radius: 15px;
+      box-shadow: 0 12px 30px #fca31150;
+      padding: 25px;
+      max-width: 320px;
+      flex: 1 1 280px;
+      color: #e0efff;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 18px 34px #fca311aa;
+    }
+    .card h3 {
+      color: #ff6600;
+      margin-bottom: 15px;
+      font-weight: 700;
+      font-size: 1.5rem;
+    }
+    .card p {
+      color: #cfd8dc;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+   /* Футер */
+    footer {
+      background: rgba(27, 38, 59, 0.9);
+      text-align: center;
+      padding: 15px 20px;
+      font-size: 0.9rem;
+      color: #999;
+      box-shadow: inset 0 1px 10px #0005;
+    }
+
+    /* Адаптивность */
+    @media (max-width: 768px) {
+      header {
+        padding: 15px 20px;
+      }
+
+      nav ul {
+        gap: 18px;
+      }
+
+      .hero h1 {
+        font-size: 2.6rem;
+      }
+      .hero p {
+        font-size: 1.2rem;
+      }
+
+      .cards {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .hero p {
+        font-size: 1rem;
+      }
+      .hero button {
+        padding: 12px 30px;
+        font-size: 1rem;
+      }
+      .card {
+        max-width: 90%;
+      }
+    }
+  </style>
+</head>
+
+<script>
+  const burger = document.getElementById('burger');
+  const navMenu = document.querySelector('header nav ul');
+
+  burger.addEventListener('click', () => {
+    navMenu.classList.toggle('active');
+    burger.classList.toggle('active');
+  });
+</script>
+
+<body>
+
+<header>
+  <div class="logo">КАТАЛОГ САЙТОВ</div>
+  <nav>
+    <ul>
+      <li><a href="#about">О нас</a></li>
+      <li><a href="#services">Услуги</a></li>
+      <li><a href="#contact">Контакты</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Добро пожаловать на каталог сайтов</h1>
+  <p>Современный, красивый и адаптивный сайт для любых устройств</p>
+  <button>Связаться с нами</button>
+</section>
+
+<main>
+  <section class="cards" id="services">
+    <article class="card">
+      <h3>Веб-дизайн</h3>
+      <p>Создаем современные и стильные дизайны сайтов для бизнеса и личных проектов.</p>
+    </article>
+    <article class="card">
+      <h3>Разработка</h3>
+      <p>Пишем качественные сайты и приложения с адаптивным интерфейсом под любые экраны.</p>
+    </article>
+    <article class="card">
+      <h3>Поддержка</h3>
+      <p>Обеспечиваем стабильность и безопасность вашего сайта 24/7.</p>
+    </article>
+  </section>
+</main>
+
+<footer>
+  &copy; 2025 Каталог сайтов – Все права защищены
+</footer>
+
+</body>
+</html>

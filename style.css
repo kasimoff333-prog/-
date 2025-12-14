@@ -1,0 +1,102 @@
+
+/* Добавляем плавные переходы всему */
+* {
+  transition: all 0.3s ease;
+}
+
+/* Бургер-меню */
+header nav {
+  position: relative;
+}
+
+.burger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  width: 25px;
+  height: 20px;
+  justify-content: space-between;
+}
+
+.burger div {
+  height: 3px;
+  background: #ff6600;
+  border-radius: 2px;
+}
+
+@media (max-width: 768px) {
+  nav ul {
+    position: absolute;
+    top: 60px;
+    right: 20px;
+    background: rgba(27, 38, 59, 0.95);
+    flex-direction: column;
+    width: 180px;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px #ff660080;
+    opacity: 0;
+    pointer-events: none;
+  }
+  nav ul.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  nav ul li {
+    margin-bottom: 15px;
+  }
+  nav ul li:last-child {
+    margin-bottom: 0;
+  }
+
+  .burger {
+    display: flex;
+  }
+}
+
+/* Анимация кнопки */
+.hero button {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero button::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: skewX(-20deg);
+  transition: left 0.5s ease;
+}
+
+.hero button:hover::after {
+  left: 125%;
+}
+
+/* Плавное появление карточек при загрузке */
+.cards .card {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.6s forwards;
+}
+
+.cards .card:nth-child(1) {
+  animation-delay: 0.2s;
+}
+.cards .card:nth-child(2) {
+  animation-delay: 0.4s;
+}
+.cards .card:nth-child(3) {
+  animation-delay: 0.6s;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
